@@ -60,9 +60,7 @@ main
 이모지 커밋타입: 커밋 내용
 - 추가 기재 사항 있을 시 body에 추가<br>
 ![image (3)](https://github.com/user-attachments/assets/773bda7f-feda-4d3f-832e-5fd9cf9c9967)
-<br>
-커밋타입
-* [참고한 블로그 링크](https://velog.io/@changonna/Git-Commit-Message-%EC%9E%91%EC%84%B1%EB%B2%95)
+* [참고한 블로그 링크](https://velog.io/@changonna/Git-Commit-Message-%EC%9E%91%EC%84%B1%EB%B2%95)<br>
 * [그 외 Git 이모지 설명 링크](https://creative103.tistory.com/263)
 
 태그 | 설명 | 이모지 | 이모지 태그
