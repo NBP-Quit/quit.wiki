@@ -365,8 +365,186 @@ public class KafkaTestController {
 
 <details>
 <summary>테스트코드</summary>
-    
+
+- 예약 인원 증가
 ```java
+   // 분산락 미적용
+   @Test
+   public void increaseCapacityTestWithoutLock() throws InterruptedException {
+   
+       int decrement = 1;
+       int threadCount = 50;
+
+       // 멀티 스레드 실행
+       ExecutorService executor = Executors.newFixedThreadPool(threadCount);
+       CountDownLatch latch = new CountDownLatch(threadCount);
+   
+       for (int i = 0; i < threadCount; i++) {
+           executor.submit(() -> {
+               try {
+                   reservationSlotService.increaseCapacity(slotId, decrement);
+               } finally {
+                   latch.countDown();
+               }
+           });
+       }
+
+       latch.await();
+       executor.shutdown();
+
+       ReservationSlot updatedSlot = reservationSlotRepository.findById(slotId).orElse(null);
+       assert updatedSlot != null;
+       System.out.println("Without Lock - Final Capacity: " + updatedSlot.getCurrentCapacity());
+   }
+
+   // 분산락 적용
+   @Test
+   public void increaseCapacityTestWithLock() throws InterruptedException {
+
+       int decrement = 1;
+       int threadCount = 50;
+    
+       // 멀티 스레드 실행
+       ExecutorService executor = Executors.newFixedThreadPool(threadCount);
+       CountDownLatch latch = new CountDownLatch(threadCount);
+
+       for (int i = 0; i < threadCount; i++) {
+           executor.submit(() -> {
+               try {
+                   reservationSlotService.increaseCapacity(slotId, decrement);
+               } finally {
+                   latch.countDown();
+               }
+           });
+       }
+
+       latch.await();
+       executor.shutdown();
+
+       ReservationSlot updatedSlot = reservationSlotRepository.findById(slotId).orElse(null);
+       System.out.println("With Lock - Final Capacity: " + updatedSlot.getCurrentCapacity());
+       assertEquals(threadCount, updatedSlot.getCurrentCapacity());
+   }
+
+   }
+
+```
+
+- 예약 인원 복구
+```java
+// 분산락 미적용
+@Test
+public void restoreCapacityTestWithoutLock() throws InterruptedException {
+    ReservationSlot slot = reservationSlotRepository.findById(slotId).orElse(null);
+    assert slot != null;
+    slot.increaseCapacity(50);
+    reservationSlotRepository.save(slot);
+
+    int increment = 1;
+    int threadCount = 50;
+
+    // 멀티 스레드 실행
+    ExecutorService executor = Executors.newFixedThreadPool(threadCount);
+    CountDownLatch latch = new CountDownLatch(threadCount);
+
+    for (int i = 0; i < threadCount; i++) {
+        executor.submit(() -> {
+            try {
+                reservationSlotService.restoreCapacity(slotId, increment);
+            } finally {
+                latch.countDown();
+            }
+        });
+    }
+
+    latch.await();
+    executor.shutdown();
+
+    ReservationSlot updatedSlot = reservationSlotRepository.findById(slotId).orElse(null);
+    assert updatedSlot != null;
+    System.out.println("Without Lock - Final Capacity: " + updatedSlot.getCurrentCapacity());
+}
+
+@Test
+public void restoreCapacityTestWithLock() throws InterruptedException {
+    ReservationSlot slot = reservationSlotRepository.findById(slotId).orElse(null);
+    assert slot != null;
+    slot.increaseCapacity(50);
+    reservationSlotRepository.save(slot);
+ 
+    int increment = 1;
+    int threadCount = 50;
+
+    // 멀티 스레드 실행
+    ExecutorService executor = Executors.newFixedThreadPool(threadCount);
+    CountDownLatch latch = new CountDownLatch(threadCount);
+
+    for (int i = 0; i < threadCount; i++) {
+        executor.submit(() -> {
+            try {
+                reservationSlotService.restoreCapacity(slotId, increment);
+            } finally {
+                latch.countDown();
+            }
+        });
+    }
+
+    latch.await();
+    executor.shutdown();
+
+    ReservationSlot updatedSlot = reservationSlotRepository.findById(slotId).orElse(null);
+    System.out.println("With Lock - Final Capacity: " + updatedSlot.getCurrentCapacity());
+    assertEquals(0, updatedSlot.getCurrentCapacity());
+}
 
 ```
 </details>
+
+
+<details>
+<summary>테스트 결과</summary>
+
+- 쓰레드 수 : 50개, 증가 값: 1
+- 락 키 획득 및 해제 로그
+     
+   <img width="1219" alt="테스트1" src="https://github.com/user-attachments/assets/10d62324-ad72-4cae-a2c8-73244b4009ab" />
+   <img width="996" alt="테스트2" src="https://github.com/user-attachments/assets/06600f7f-dc61-488d-9ce6-1364bc46d654" />
+
+        
+- `예약 인원 증가`
+   - 현재 예약 인원 : 0명
+       - 분산락 미적용: 처리속도 516ms
+                    
+         <img width="1230" alt="동시성 제어5" src="https://github.com/user-attachments/assets/3adb016e-5ced-45e6-bbbd-841dcb975088" />
+                    
+         → 예약 인원 4명으로 증가 실패
+                    
+       - 분산락 적용: 처리속도 853ms
+                    
+          <img width="1103" alt="Image" src="https://github.com/user-attachments/assets/a10c8fe6-1da9-428d-a428-098fe11fb2b3" />
+
+                    
+          → 예약 인원 50명으로 증가 성공!
+                    
+                
+- `예약 인원 복구`
+   - 현재 예약 인원 50명
+       - 분산락 미적용: 처리속도 645ms
+                     
+         <img width="981" alt="동시성 제어7" src="https://github.com/user-attachments/assets/ea90b8d7-15d8-4d0e-ab7b-c7200e720544" />
+                    
+         → 예약 인원 45명으로 복구 실패
+                    
+       - 분산락 적용: 처리속도 905ms
+  
+         <img width="1128" alt="Image" src="https://github.com/user-attachments/assets/4d7ee771-66b1-4c63-815d-52f6f7e8d971" />
+
+         → 예약 인원 0명으로 복구 성공!
+</details>
+
+**전후 데이터 비교**
+
+- **일관성**: 분산락 미적용 시 데이터 경합으로 인해 결과가 부정확했으나 분산락 적용 후 데이터 일관성이 보장됨.
+- **처리 속도**: 분산락 적용으로 인해 처리 속도가 각 **65.31% 증가** (516ms → 853ms), **40.31% 증가** (645ms → 905ms) 되었으나, 
+절대 시간(500~900ms)이 예약 시스템의 허용 가능한 응답 시간(일반적으로 1초 이내)에 들어 데이터 일관성을 확보하는 데 있어 허용 가능한 수준으로 제약 조건을 준수함.
+
