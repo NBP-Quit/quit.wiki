@@ -7,6 +7,8 @@ main
          /이슈번호-서비스이름
 ```
 
+<br>
+
 ## Git Issues 작성 가이드라인
 **제목**
 - [Type] Issue 제목
@@ -18,6 +20,9 @@ main
 - Issue 생성 시 좌측의 Labels 선택해주세요
 [예시](https://github.com/NBP-Quit/quit/issues/1)
 ```
+
+<br>
+
 ##  이슈 설명
 [feat] 초기 설정
 
@@ -28,6 +33,8 @@ main
 
 ## 기타 사항
 ```
+
+<br>
 
 ## Git Pull Request 전략
 모든 팀원이 Review를 남기면 좋으나 개발 가능 시간 및 주말 소통 문제 발생을 고려해
@@ -55,6 +62,8 @@ main
 ### yml 설정 0b7a137ea6951e6c671712a1141bdc1cddf41e5c
 ### 어노테이션 추가 b2ef688c345e5c2a36f99da1f6397c1d82d3d745
 ```
+
+<br>
 
 ## Git Commit 작성 가이드라인
 이모지 커밋타입: 커밋 내용
