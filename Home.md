@@ -18,9 +18,9 @@
 <br>
 
 ## 설계
-🥐 [API 명세]()
+🥐 [API 명세](https://github.com/NBP-Quit/quit/wiki/%5B%EC%84%A4%EA%B3%84%5D-API-%EB%AA%85%EC%84%B8%EC%84%9C)
 
-🥐 [데이터베이스]()
+🥐 [데이터베이스](https://github.com/NBP-Quit/quit/wiki/%5B%EC%84%A4%EA%B3%84%5D-%EB%8D%B0%EC%9D%B4%ED%84%B0%EB%B2%A0%EC%9D%B4%EC%8A%A4)
 
 <br>
 
