@@ -87,8 +87,8 @@ remove | 코드 및 파일 삭제 | ​ | :fire:
 ```
 
 **이모지 IntelliJ에서 편하게 사용하는 방법**
-1. MarketPlace에서 아래 사진의 플러그인 설치
+1. MarketPlace에서 아래 사진의 플러그인 설치<br>
 ![image (2)](https://github.com/user-attachments/assets/d06b257d-605e-4f27-951e-66cb5ff1417d)
-2. commit 작성시 Amend 옆 플러그인 아이콘 클릭하면 이모지 쉽게 추가 가능
-![image (1)](https://github.com/user-attachments/assets/73870305-2c40-4ecd-9e99-02250556c1d3)
+2. commit 작성시 Amend 옆 플러그인 아이콘 클릭하면 이모지 쉽게 추가 가능<br>
+![image (1)](https://github.com/user-attachments/assets/73870305-2c40-4ecd-9e99-02250556c1d3)<br>
 ![image](https://github.com/user-attachments/assets/0da9085e-b658-4f92-ae84-0411017b6c62)
