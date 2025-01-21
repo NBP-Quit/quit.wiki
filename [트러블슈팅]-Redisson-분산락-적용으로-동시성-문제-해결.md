@@ -295,7 +295,7 @@ public class KafkaTestController {
 
     private final ReservationMessagingProducer reservationMessagingProducer;
 
-		// 대기열 메세지 발행
+    // 대기열 메세지 발행
     @PostMapping("/queue")
     public ResponseEntity<String> createSend(@RequestBody ReservationMessage message) {
         String key = message.getStoreId() + ":" + message.getUserId();
@@ -303,7 +303,7 @@ public class KafkaTestController {
         return ResponseEntity.ok(key);
     }
 
-		// 결제 성공 메세지 발행
+    // 결제 성공 메세지 발행
     @PostMapping("/payment")
     public ResponseEntity<String> paymentSend(@RequestBody PaymentMessage message) {
         String key = String.valueOf(message.getReservationId());
@@ -319,7 +319,7 @@ public class KafkaTestController {
         return ResponseEntity.ok(slotId.toString());
     }
 		
-		// 예약 취소 메세지 발행
+    // 예약 취소 메세지 발행
     @PostMapping("/slot/fail")
     public ResponseEntity<String> reservationFail() {
         UUID slotId = UUID.fromString("32b68d4f-dd64-4782-8ebd-f59d7cccad8e");
