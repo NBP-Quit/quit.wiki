@@ -260,4 +260,4 @@
 
 [분산 락 - 부하 테스트](https://github.com/NBP-Quit/quit/wiki/%5B%ED%85%8C%EC%8A%A4%ED%8A%B8%5D-%EB%B6%84%EC%82%B0-%EB%9D%BD-%EB%B6%80%ED%95%98-%ED%85%8C%EC%8A%A4%ED%8A%B8)
 
-[분산 락 - 멀티 스레드 환경 테스트]()
+[분산 락 - 멀티 스레드 환경 테스트](https://github.com/NBP-Quit/quit/wiki/%5B%ED%85%8C%EC%8A%A4%ED%8A%B8%5D-%EB%B6%84%EC%82%B0-%EB%9D%BD-%EB%A9%80%ED%8B%B0-%EC%8A%A4%EB%A0%88%EB%93%9C-%ED%99%98%EA%B2%BD-%ED%85%8C%EC%8A%A4%ED%8A%B8)
