@@ -61,4 +61,4 @@
 
 🍞 [Git Covention](https://github.com/NBP-Quit/quit/wiki/%5B%EC%BB%A8%EB%B2%A4%EC%85%98%5D-Git-Convention)
 
-🍞 [Coding Convention](https://github.com/NBP-Quit/quit/wiki/%5B%EC%BB%A8%EB%B2%A4%EC%85%98%5D-Coding-Convention)
+🍞 [Code Convention](https://github.com/NBP-Quit/quit/wiki/%5B%EC%BB%A8%EB%B2%A4%EC%85%98%5D-Code-Convention)
