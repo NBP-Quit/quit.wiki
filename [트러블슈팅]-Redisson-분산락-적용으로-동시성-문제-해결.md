@@ -41,9 +41,10 @@
         - 락이 설정된 상태에서만 예약 인원을 증가 및 복구시키는 작업을 진행하여 경합 문제를 방지.
 
 ## 구현
-- RedissonConfig
+<details>
+<summary>RedissonConfig</summary>
     
-    ```java
+```java
     @Configuration
     public class RedissonConfig {
     
@@ -64,12 +65,15 @@
             return redisson;
         }
     }
-    ```
+```
+</details>
     
-- DistributedLock
-    - 분산락을 `@DistributedLock` 애노테이션으로 사용하기 위한 인터페이스
+<details>
+<summary>DistributedLock</summary>    
+
+- 분산락을 `@DistributedLock` 애노테이션으로 사용하기 위한 인터페이스
     
-    ```java
+```java
     @Target(ElementType.METHOD)
     @Retention(RetentionPolicy.RUNTIME)
     public @interface DistributedLock {
@@ -88,12 +92,16 @@
         *  락을 획득한 이후 leaseTime 이 지나면 락을 해제한다 */
         long leaseTime() default 3L;
     }
-    ```
+```
+</details>
+
+
+<details>
+<summary>DistributedLockAop</summary>      
+
+- 락 관련 로직 AOP로 적용하기 위한 클래스
     
-- DistributedLockAop
-    - 락 관련 로직 AOP로 적용하기 위한 클래스
-    
-    ```java
+```java
     @Aspect
     @Component
     @RequiredArgsConstructor
@@ -137,12 +145,15 @@
             }
         }
     }
-    ```
+```
+</details>
+
+<details>
+<summary>AopForTransaction</summary>
     
-- AopForTransaction
-    - 락 획득 후 비즈니스 로직을 별도 트랜잭션으로 분리하기 위한 클래스
+- 락 획득 후 비즈니스 로직을 별도 트랜잭션으로 분리하기 위한 클래스
     
-    ```java
+```java
     @Component
     public class AopForTransaction {
     
@@ -151,12 +162,16 @@
             return joinPoint.proceed();
         }
     }
-    ```
+```
+</details>
+
+
+<details>
+<summary>CustomSpringELParser</summary>      
+
+- `@DistributedLock` 애노테이션 적용했을 때 Lock Key를 커스텀하게 사용하기 위한 클래스
     
-- CustomSpringELParser
-    - `@DistributedLock` 애노테이션 적용했을 때 Lock Key를 커스텀하게 사용하기 위한 클래스
-    
-    ```java
+```java
     public class CustomSpringELParser {
         private CustomSpringELParser() {
         }
@@ -172,12 +187,16 @@
             return parser.parseExpression(key).getValue(context, Object.class);
         }
     }
-    ```
-    
-- service에 `@DistributedLock` 적용
-    - 예약 생성 및 확정
+```
+</details>
+
+
+<details>
+<summary>service에 `@DistributedLock` 적용</summary>        
+
+- 예약 생성 및 확정
         
-        ```java
+```java
             @DistributedLock(key = "#request.storeId + ':' + #request.reservationDate + ':' + #request.reservationTime")
             public CreateReservationResponse createReservation(CreateReservationDto request, String customerId) {
                 log.info("예약 생성 작업 시작");
@@ -221,11 +240,11 @@
                 messageProducer.sendReservationData(reservation.getSlotId(), reservation.getGuestCount());
                 log.info("비동기 예약 상태 변경 완료");
             }
-        ```
+```
         
-    - 현재 예약 인원 감소 및 복구
+- 현재 예약 인원 감소 및 복구
         
-        ```java
+```java
             @Transactional
             @DistributedLock(key = "'reservationSlotId:' + #slotId")
             public void increaseCapacity(UUID slotId, Integer currentCapacity) {
@@ -248,7 +267,10 @@
                 log.info("현재 예약 인원 복구 완료");
             }
         
-        ```
+```
+</details>
+
+➡️ AOP 적용으로 제약 조건인 기존 시스템과의 호환성을 준수
 
 ## 결과
 - **예약 관련 동시성 문제 해결**
@@ -260,6 +282,71 @@
     - 초과 예약이나 중복 예약과 같은 문제가 사라졌으며, 모든 예약 처리에서 데이터 정합성과 요청 순서가 보장됨.
     - Redisson 락과 Kafka를 결합하여 높은 트래픽 환경에서도 안정적인 성능을 유지할 수 있는 기반을 마련함.
 
-[분산 락 - 부하 테스트](https://github.com/NBP-Quit/quit/wiki/%5B%ED%85%8C%EC%8A%A4%ED%8A%B8%5D-%EB%B6%84%EC%82%B0-%EB%9D%BD-%EB%B6%80%ED%95%98-%ED%85%8C%EC%8A%A4%ED%8A%B8)
 
-[분산 락 - 멀티 스레드 환경 테스트](https://github.com/NBP-Quit/quit/wiki/%5B%ED%85%8C%EC%8A%A4%ED%8A%B8%5D-%EB%B6%84%EC%82%B0-%EB%9D%BD-%EB%A9%80%ED%8B%B0-%EC%8A%A4%EB%A0%88%EB%93%9C-%ED%99%98%EA%B2%BD-%ED%85%8C%EC%8A%A4%ED%8A%B8)
+## 부하 테스트
+<details>
+<summary>테스트코드</summary>
+    
+```java
+@RestController
+@RequiredArgsConstructor
+@RequestMapping("/api/tests")
+public class KafkaTestController {
+
+    private final ReservationMessagingProducer reservationMessagingProducer;
+
+		// 대기열 메세지 발행
+    @PostMapping("/queue")
+    public ResponseEntity<String> createSend(@RequestBody ReservationMessage message) {
+        String key = message.getStoreId() + ":" + message.getUserId();
+        reservationMessagingProducer.sendMessage("queue.process.success", key, message);
+        return ResponseEntity.ok(key);
+    }
+
+		// 결제 성공 메세지 발행
+    @PostMapping("/payment")
+    public ResponseEntity<String> paymentSend(@RequestBody PaymentMessage message) {
+        String key = String.valueOf(message.getReservationId());
+        reservationMessagingProducer.sendMessage("payment.create.success", key, message);
+        return ResponseEntity.ok(key);
+    }
+    
+    // 예약 생성 메세지 발행
+    @PostMapping("/slot/success")
+    public ResponseEntity<String> reservationSuccess() {
+        UUID slotId = UUID.fromString("32b68d4f-dd64-4782-8ebd-f59d7cccad8e");
+        reservationMessagingProducer.sendReservationData(slotId,2);
+        return ResponseEntity.ok(slotId.toString());
+    }
+		
+		// 예약 취소 메세지 발행
+    @PostMapping("/slot/fail")
+    public ResponseEntity<String> reservationFail() {
+        UUID slotId = UUID.fromString("32b68d4f-dd64-4782-8ebd-f59d7cccad8e");
+        reservationMessagingProducer.sendReservationFailed(slotId,2);
+        return ResponseEntity.ok(slotId.toString());
+    }
+}
+
+```
+</details>
+
+
+<details>
+<summary>JMETER 테스트 결과 및 애플리케이션 로그</summary>
+    
+```java
+
+```
+</details>
+
+
+## 멀티 스레드 환경 테스트
+
+<details>
+<summary>테스트코드</summary>
+    
+```java
+
+```
+</details>
