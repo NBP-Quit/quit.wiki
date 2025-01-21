@@ -335,9 +335,29 @@ public class KafkaTestController {
 <details>
 <summary>JMETER 테스트 결과 및 애플리케이션 로그</summary>
     
-```java
+- 예약 생성 및 확정
+  - 예약 생성 Jmeter 보고서
 
-```
+    ![동시성 제어 PNG](https://github.com/user-attachments/assets/fd72bf18-692d-4eef-a5e9-79bbd9735da2)
+  
+  - 예약 확정 Jmeter 보고서
+   
+    ![동시성 제어2 PNG](https://github.com/user-attachments/assets/51f1c42a-7680-4d42-b91c-354b86709dba)
+
+  - 애플리케이션 로그
+
+    ![로그2 PNG](https://github.com/user-attachments/assets/b16c0692-6549-4d28-9b99-3b4d6e90377d)
+
+- 현재 예약 인원 증가 및 복구
+  - 현재 예약 인원 증가 Jmeter 보고서
+    <img width="956" alt="Image" src="https://github.com/user-attachments/assets/167a5383-9996-4918-9056-4de60521053a" />
+
+  - 예약 인원 복구 Jmeter 보고서
+    <img width="959" alt="Image" src="https://github.com/user-attachments/assets/5d3a08f8-1a3c-4ca4-9669-3c6e0ac8f2f9" />
+
+  - 애플리케이션 로그
+    <img width="1209" alt="Image" src="https://github.com/user-attachments/assets/7aa1ed67-c7b3-4287-9931-2fadbef7de03" />
+    ![Image](https://github.com/user-attachments/assets/715aeadd-149a-47d3-a2c6-c473faee8731)
 </details>
 
 
