@@ -40,6 +40,8 @@ main
 모든 팀원이 Review를 남기면 좋으나 개발 가능 시간 및 주말 소통 문제 발생을 고려해
 최소 1명 이상 Review 및 승인 시 Merge 가능하도록 결정
 
+<br>
+
 ## Git Pull Request 작성 가이드라인
 **제목**
 - [Type] PR 제목
