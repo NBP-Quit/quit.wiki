@@ -58,10 +58,12 @@ main
 
 ## Git Commit 작성 가이드라인
 이모지 커밋타입: 커밋 내용
-- 추가 기재 사항 있을 시 body에 추가
-![image.png](https://prod-files-secure.s3.us-west-2.amazonaws.com/83c75a39-3aba-4ba4-a792-7aefe4b07895/80ca41f0-b648-4601-8dc4-e783acddf58c/image.png)
-**커밋타입 ([[블로그 링크](https://velog.io/@changonna/Git-Commit-Message-%EC%9E%91%EC%84%B1%EB%B2%95)](https://velog.io/@changonna/Git-Commit-Message-%EC%9E%91%EC%84%B1%EB%B2%95) 참조해 정리하였습니다)**
-- [[그 외 Git 이모지 설명 링크](https://creative103.tistory.com/263)](https://creative103.tistory.com/263)
+- 추가 기재 사항 있을 시 body에 추가<br>
+![image (3)](https://github.com/user-attachments/assets/773bda7f-feda-4d3f-832e-5fd9cf9c9967)
+<br>
+커밋타입
+- [참고한 블로그 링크](https://velog.io/@changonna/Git-Commit-Message-%EC%9E%91%EC%84%B1%EB%B2%95)
+- [그 외 Git 이모지 설명 링크](https://creative103.tistory.com/263)
 
 태그 | 설명 | 이모지 | 이모지 태그
 -- | -- | -- | --
