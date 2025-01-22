@@ -1,3 +1,6 @@
+### RestTemplate vs RestClient vs OpenFeign
+<br>
+
 ## 도입 배경
 - 결제 기능 구현에서 Toss Payments API를 연동하기 위해 HTTP 통신 방식을 선택 필요
 - 결제와 같은 민감한 서비스에서 안정성과 유지보수성을 보장할 수 있어야 하며, 코드의 간결성과 확장성도 고려해야함
