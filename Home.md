@@ -37,7 +37,7 @@
 
 🍪 [리뷰]()
 
-🍪 [알림]()
+🍪 [알림](https://github.com/NBP-Quit/quit/wiki/%5B%EB%8F%84%EB%A9%94%EC%9D%B8-%EB%B3%84-%EC%A3%BC%EC%9A%94-%EA%B8%B0%EB%8A%A5%5D-%EC%95%8C%EB%A6%BC)
 
 <br>
 
